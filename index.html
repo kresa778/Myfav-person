@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Birthday Surprise</title>
+
+    <!-- path CSS diperbaiki -->
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>HI, LOVE!</h1>
+      <p class="subtitle">DO YOU WANT TO SEE A LITTLE SURPRISE FOR YOU?</p>
+
+      <div class="btn-group">
+        <button id="yesBtn">YES!!</button>
+        <button id="noBtn">NO, THANKS.</button>
+      </div>
+    </div>
+
+    <!-- path JS diperbaiki -->
+    <script src="js/main.js"></script>
+
+    <!-- redirect ke suprise.html -->
+    <script>
+      document.getElementById("yesBtn").addEventListener("click", () => {
+        window.location.href = "components/suprise.html";
+      });
+
+      document.getElementById("noBtn").addEventListener("click", () => {
+        alert("Aww… maybe next time 🥺");
+      });
+    </script>
+  </body>
+</html>

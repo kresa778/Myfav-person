@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Surprise</title>
+    <link rel="stylesheet" href="styles.css" />
+
+    <style>
+      /* BACKGROUND GRADIENT */
+      body {
+        background: linear-gradient(135deg, #6b0f12, #b4252e);
+        overflow: hidden;
+        position: relative;
+      }
+
+      /* MAIN CONTENT */
+      .message-box {
+        text-align: center;
+        padding: 40px 20px;
+        animation: fadeIn 2s ease;
+        position: relative;
+        z-index: 5;
+        color: white;
+      }
+
+      .message-box h2 {
+        font-size: 2.3rem;
+        margin-bottom: 20px;
+        font-weight: 700;
+      }
+
+      .message-box p {
+        font-size: 1.3rem;
+        line-height: 1.7;
+        max-width: 650px;
+        margin: auto;
+        opacity: 0.95;
+      }
+
+      /* NEXT BUTTON */
+      .next-btn {
+        margin-top: 40px;
+        display: inline-block;
+        padding: 10px 25px;
+        font-size: 1.1rem;
+        border: 1px solid white;
+        color: white;
+        cursor: pointer;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: 0.2s;
+      }
+
+      .next-btn:hover {
+        background: white;
+        color: #6b0f12;
+      }
+
+      /* FADE-IN ANIMATION */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* FLOATING HEARTS */
+      .heart {
+        position: absolute;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 20px;
+        animation: floatUp 6s linear infinite;
+        top: 100%;
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0) scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-120vh) scale(1.5);
+          opacity: 0;
+        }
+      }
+
+      /* SPARKLE EFFECT */
+      .sparkle {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        background: white;
+        border-radius: 50%;
+        opacity: 0.7;
+        animation: sparkleFlash 2s infinite ease-in-out;
+      }
+
+      @keyframes sparkleFlash {
+        0% {
+          transform: scale(0.5);
+          opacity: 0.4;
+        }
+        50% {
+          transform: scale(1.3);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(0.5);
+          opacity: 0.4;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- FLOATING HEARTS (10 random hearts) -->
+    <script>
+      for (let i = 0; i < 10; i++) {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = 4 + Math.random() * 3 + "s";
+        heart.style.fontSize = 15 + Math.random() * 25 + "px";
+        document.body.appendChild(heart);
+      }
+
+      // SPARKLES
+      for (let i = 0; i < 12; i++) {
+        let sp = document.createElement("div");
+        sp.classList.add("sparkle");
+        sp.style.left = Math.random() * 100 + "vw";
+        sp.style.top = Math.random() * 100 + "vh";
+        sp.style.animationDelay = Math.random() + "s";
+        document.body.appendChild(sp);
+      }
+    </script>
+
+    <!-- MAIN MESSAGE -->
+    <div class="message-box">
+      <h2>For You, My Love ❤️</h2>
+
+      <p>
+        Dari banyak hal indah di dunia ini,<br />
+        kamu adalah salah satu yang paling berharga bagiku.<br /><br />
+
+        Terima kasih sudah hadir, tersenyum, dan jadi alasan<br />
+        kenapa hariku selalu lebih baik dari sebelumnya.<br /><br />
+
+        Kamu spesial. Bukan hanya hari ini, tapi setiap hari. ❤️
+      </p>
+
+      <a class="next-btn" href="more.html">Next</a>
+    </div>
+  </body>
+</html>
